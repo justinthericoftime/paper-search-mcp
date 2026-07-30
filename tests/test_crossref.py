@@ -2,7 +2,7 @@
 import unittest
 import os
 import requests
-from paper_search_mcp.academic_platforms.crossref import CrossRefSearcher
+from paper_search.academic_platforms.crossref import CrossRefSearcher
 
 def check_api_accessible():
     """检查 CrossRef API 是否可访问

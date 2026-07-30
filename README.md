@@ -1,5 +1,19 @@
 # Paper Search MCP
 
+> **luca-trim branch (vendored for `luca`'s `doc-cite-verify`).** This branch is a
+> **client-library trim**, not the upstream MCP server: `server.py`/`cli.py` (the
+> MCP entrypoints) and every academic-platform searcher except Crossref, arXiv,
+> and OpenAlex are removed; the package is renamed `paper_search_mcp` →
+> `paper_search`; a `paper_search/csl_json.py` adapter (Paper → CSL-JSON) is
+> added. Rationale, upstream pin, and update procedure:
+> `~/dev/luca/vendor/README.md`. Everything below this notice is the unmodified
+> upstream README, kept for context/attribution — most of it (the MCP server,
+> the other academic sources) does not apply on this branch.
+>
+> Upstream: https://github.com/openags/paper-search-mcp (MIT license, unchanged).
+
+---
+
 A Model Context Protocol (MCP) server for searching and downloading academic papers from multiple sources. The project follows a free-first strategy: prioritize open and public data sources, support optional API keys when they improve stability or coverage, and keep source-specific connectors extensible for advanced users.
 
 ![PyPI](https://img.shields.io/pypi/v/paper-search-mcp.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg) ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)

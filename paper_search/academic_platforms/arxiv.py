@@ -1,4 +1,4 @@
-# paper_search_mcp/sources/arxiv.py
+# paper_search/sources/arxiv.py
 from typing import List
 from datetime import datetime
 import requests

@@ -3,21 +3,21 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "paper-search-mcp"
-version = "0.1.4"
+name = "paper-search"
+version = "0.1.4+luca-trim"
 authors = [{ name = "P.S Zhang", email = "pengsongzhang96@gmail.com" }]
-description = "A MCP server for searching and downloading academic papers from multiple sources."
+description = "Vendored client-only trim of paper-search-mcp (Crossref/arXiv/OpenAlex metadata lookup + CSL-JSON adapter) for Luca's doc-cite-verify. Upstream: https://github.com/openags/paper-search-mcp"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 keywords = [
-    "mcp",
     "academic",
     "papers",
     "search",
     "arxiv",
-    "pubmed",
-    "semantic-scholar",
+    "crossref",
+    "openalex",
+    "csl-json",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -30,15 +30,13 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering",
 ]
+# luca-trim: fastmcp / mcp[cli] / beautifulsoup4 / lxml / httpx[socks] dropped —
+# those served the deleted MCP server + the deleted non-crossref/arxiv/openalex
+# platform searchers. Only the three kept searchers' actual imports remain.
 dependencies = [
     "requests",
     "feedparser",
-    "fastmcp",
     "pypdf",
-    "mcp[cli]>=1.6.0",
-    "beautifulsoup4>=4.12.0",
-    "lxml>=4.9.0",
-    "httpx[socks]>=0.28.1",
 ]
 
 [project.optional-dependencies]
@@ -48,12 +46,12 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/openags/paper-search-mcp"
-Repository = "https://github.com/openags/paper-search-mcp"
+Upstream = "https://github.com/openags/paper-search-mcp"
+Fork = "https://github.com/justinthericoftime/paper-search-mcp"
 Issues = "https://github.com/openags/paper-search-mcp/issues"
 
-[project.scripts]
-paper-search-mcp = "paper_search_mcp.server:main"
-paper-search = "paper_search_mcp.cli:main"
+# luca-trim: no [project.scripts] — server.py/cli.py (the MCP entrypoints)
+# are deleted; this is a vendored library, not a standing server (DESIGN §5).
 
 [tool.hatch.build.targets.wheel]
-packages = ["paper_search_mcp"]
+packages = ["paper_search"]

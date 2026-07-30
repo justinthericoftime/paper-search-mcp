@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from paper_search_mcp import config
+from paper_search import config
 
 
 class TestConfigEnv(unittest.TestCase):
